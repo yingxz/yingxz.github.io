@@ -217,3 +217,24 @@ a.theme .more { margin-top: auto; padding-top: .3em; font-size: .82em; font-weig
 	figure.glance svg { width: 820px; max-width: none; }
 	figure.glance::after { content: "← swipe to explore the figure →"; display: block; text-align: center; font-size: .75em; color: var(--muted); padding: .4em 0 .6em; position: sticky; left: 0; width: 100vw; max-width: 100%; }
 }
+
+/* ---------- CV page ---------- */
+.cv-top .lede { margin-bottom: 1em; }
+.cv-list { display: flex; flex-direction: column; gap: 1.4em; }
+.cv-item { display: grid; grid-template-columns: 9em 1fr; gap: 1.2em; }
+.cv-item .when { font-size: .85em; font-weight: 600; color: var(--accent-ink); padding-top: .2em; }
+.cv-item h3 { font-size: 1.1em; font-weight: 600; margin: 0; line-height: 1.4; }
+.cv-item .where { margin: 0 0 .3em; color: var(--muted); font-size: .92em; }
+.cv-item ul { list-style: disc; margin: 0; padding-left: 1.1em; font-size: .92em; }
+.cv-item ul li { padding: .1em 0 .1em .2em; }
+.page h3 { font-size: 1.12em; font-weight: 600; margin: 0 0 .5em; }
+ul.dated li { display: grid; grid-template-columns: 7.5em 1fr; gap: .8em; font-size: .92em; line-height: 1.5; }
+ul.dated li > span { color: var(--accent-ink); font-weight: 600; font-size: .92em; }
+.cv-cols h3 { margin-top: .2em; }
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2em 2em; }
+.skills p { margin: 0; font-size: .92em; color: #4a5356; }
+.vidcap { text-align: center; font-size: .85em; margin-top: .6em; }
+@media (max-width: 736px) {
+	.cv-item, ul.dated li { grid-template-columns: 1fr; gap: .1em; }
+	.skills { grid-template-columns: 1fr; }
+}

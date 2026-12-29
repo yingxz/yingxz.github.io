@@ -49,7 +49,7 @@ PROJECTS = [
         status="Nature Reviews Earth &amp; Environment (accepted; invited by the Chief Editor)",
         pubs=[
             ("<b>Zhang, Y.</b>, Zhang, H., Makra, L., Steiner, A., Levetin, E., Beggs, P.J., et al. (accepted) "
-             "Pollen Emission Responses to Climate Change. <em>Nature Reviews Earth &amp; Environment</em>.", None),
+             "Airborne Pollen Responses to Global Environmental Change. <em>Nature Reviews Earth &amp; Environment</em>.", None),
         ],
     ),
     dict(
@@ -113,7 +113,8 @@ PROJECTS = [
              "cytoplasm.",
         status="Science Advances (accepted; co-first author)",
         pubs=[
-            ("Cheng, Z.*, <b>Zhang, Y.*</b> (co-first author), et al. (accepted) <em>Science Advances</em>.", None),
+            ("Cheng, Z.*, <b>Zhang, Y.*</b> (co-first author), et al. (accepted) Airborne Fungal Spores with Contrasting "
+             "Surface Sodium and Fatty Acid Cytoplasm Alter Cloud Properties. <em>Science Advances</em>.", None),
         ],
     ),
     dict(

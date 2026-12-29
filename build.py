@@ -34,7 +34,8 @@ PAGES = [
     ("publications.html", "Publications", "Publications", None),
     ("news.html", "In the News", "In the News", None),
     ("outreach.html", "Outreach", "Outreach", None),
-    ("cv.html", "CV", "CV", None),
+    ("cv.html", "CV", "Curriculum Vitae",
+     "ASP Postdoctoral Fellow, NSF NCAR · Ph.D., University of Michigan."),
 ]
 
 

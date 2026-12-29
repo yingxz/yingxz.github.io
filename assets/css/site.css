@@ -268,3 +268,26 @@ ul.dated li > span { color: var(--accent-ink); font-weight: 600; font-size: .92e
 	.pagetitle.has-photo { background-size: cover; background-position: 30% 30%; }
 	.pagetitle.has-photo::before { background: rgba(18,30,33,.72); }
 }
+
+/* Featured-initiative card inside the home hero */
+.hero-feature {
+	display: block; max-width: 34em; margin-top: 2em; padding: 1em 1.3em 1.1em;
+	border-radius: .8em; border: 1px solid rgba(142,190,188,.55); border-left: 4px solid var(--accent);
+	background: rgba(20,32,35,.62); backdrop-filter: blur(3px);
+	color: #fff; text-decoration: none; transition: background-color .2s, transform .2s;
+}
+.hero-feature:hover { background: rgba(20,32,35,.82); transform: translateY(-2px); }
+.hero-feature .kick { display: block; text-transform: uppercase; letter-spacing: .12em; font-size: .68em; font-weight: 600; color: var(--accent); }
+.hero-feature strong { display: block; font-size: 1.25em; font-weight: 600; margin: .15em 0 .25em; color: #fff; }
+.hero-feature .desc { display: block; font-size: .85em; line-height: 1.5; color: rgba(255,255,255,.85); }
+.hero-feature .go { display: block; margin-top: .5em; font-size: .82em; font-weight: 600; color: #a9d8d3; }
+#initiative { scroll-margin-top: 4.5em; }
+
+/* Research band: theme artwork sits on the right, text keeps the left */
+.pagetitle.has-bg p { max-width: 26em; }
+.pagetitle.pt-research { background-size: auto 76%; background-position: right 2% center; }
+.pagetitle.pt-research::before { background: linear-gradient(90deg, rgba(18,30,33,.6) 0%, rgba(18,30,33,0) 50%); }
+@media (max-width: 900px) {
+	.pagetitle.pt-research { background-size: auto 60%; background-position: right 2% bottom 8%; }
+	.pagetitle.pt-research::before { background: rgba(18,30,33,.55); }
+}

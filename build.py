@@ -122,7 +122,7 @@ def topbar(current):
 
 HERO = f"""<section class="hero">
   <div class="bar">
-    <p class="eyebrow">Pollen · Bioaerosols · Energy &amp; Climate</p>
+    <p class="eyebrow">Energy &amp; Climate · Biosphere &amp; Atmosphere</p>
     <h1>{NAME}</h1>
     <p class="lead">{ROLE} at NSF NCAR. I study how pollen and other biological particles interact with climate, clouds and public health, and I work to connect climate science with energy decision-makers.</p>
     <ul class="hero-links">

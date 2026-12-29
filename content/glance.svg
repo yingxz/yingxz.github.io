@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1200 660" role="img" aria-labelledby="gTitle gDesc" xmlns="http://www.w3.org/2000/svg" font-family="'Source Sans Pro', Helvetica, Arial, sans-serif">
 <title id="gTitle">My research at a glance</title>
-<desc id="gDesc">A landscape cross-section. On the left, forests, grasses and soils emit pollen and fungal spores, which are simulated from regional to global scales with CESM3, WRF-Chem and pollen-MPAS and mapped with satellite observations and machine learning. In the middle, pollen grains rupture into sub-pollen particles and, with fungal spores and marine bioaerosols from plankton in the ocean, act as cloud condensation and ice nucleating particles, changing cloud ice and precipitation. On the right, climate warming and solar radiation modification alter pollen seasons and allergy risk for people in cities, feeding back on emissions.</desc>
+<desc id="gDesc">A landscape cross-section. On the left, forests, grasses and soils emit pollen and fungal spores, which are simulated from regional to global scales with CESM3, WRF-Chem and pollen-MPAS, whose model grid cells are drawn over the land cover and mapped with satellite observations and machine learning. In the middle, pollen grains rupture into sub-pollen particles and, with fungal spores and marine bioaerosols from plankton in the ocean, act as cloud condensation and ice nucleating particles, changing cloud ice and precipitation. On the right, climate warming and solar radiation modification alter pollen seasons and allergy risk for people in cities, feeding back on emissions.</desc>
 <defs>
   <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f3f5"/><stop offset="1" stop-color="#fbfdfd"/></linearGradient>
   <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d9cc0"/><stop offset="1" stop-color="#2f6d93"/></linearGradient>
@@ -13,6 +13,7 @@
   <g id="sp"><ellipse rx="6.5" ry="3.6" fill="#9a734d" stroke="#5e4329" stroke-width="1"/></g>
   <g id="ice" stroke="#5b8fb9" stroke-width="2" stroke-linecap="round"><path d="M0,-8V8M-6.9,-4L6.9,4M-6.9,4L6.9,-4"/></g>
   <g id="tree"><rect x="-5" y="-40" width="10" height="42" fill="#6b4a2f"/><circle cy="-62" r="30" fill="#3f7a45"/><circle cx="-20" cy="-48" r="20" fill="#4a8a4f"/><circle cx="20" cy="-50" r="21" fill="#4a8a4f"/><circle cx="2" cy="-80" r="18" fill="#56975a"/></g>
+  <clipPath id="gGround"><path d="M0,548 C120,540 260,536 380,542 S540,552 560,556 L860,556 C900,550 980,546 1060,548 S1180,552 1200,550 L1200,660 L0,660 Z"/></clipPath>
 </defs>
 
 <!-- sky and ground -->
@@ -21,6 +22,13 @@
 <rect x="560" y="556" width="300" height="104" fill="url(#gSea)"/>
 <path d="M560,556 q18,-6 36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 v6 h-300 z" fill="#7fb6d4"/>
 <path d="M860,556 C900,550 980,546 1060,548 S1180,552 1200,550 L1200,660 L860,660 Z" fill="url(#gLand)"/>
+
+<!-- model grid cells laid over the land cover -->
+<g clip-path="url(#gGround)" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".38">
+  <path d="M-60,530L-258,660M0,530L-180,660M60,530L-102,660M120,530L-24,660M180,530L54,660M240,530L132,660M300,530L210,660M360,530L288,660M420,530L366,660M480,530L444,660M540,530L522,660M600,530L600,660M660,530L678,660M720,530L756,660M780,530L834,660M840,530L912,660M900,530L990,660M960,530L1068,660M1020,530L1146,660M1080,530L1224,660M1140,530L1302,660M1200,530L1380,660M1260,530L1458,660"/>
+  <path d="M0,572H1200M0,600H1200M0,634H1200"/>
+</g>
+<text x="330" y="645" text-anchor="middle" font-size="14" font-style="italic" font-weight="600" fill="#ffffff" stroke="#3f6a33" stroke-width="3.5" paint-order="stroke">model grid cells (CESM3 · WRF-Chem · pollen-MPAS)</text>
 
 <!-- ===== Theme 1: emissions + modeling (left) ===== -->
 <!-- satellite with lidar beam -->
@@ -32,13 +40,6 @@
   <path d="M-18,0H-13M13,0H18" stroke="#56636a" stroke-width="2"/>
 </g>
 <text x="118" y="212" text-anchor="middle" font-size="13" fill="#3b4a40">satellite lidar</text>
-
-<!-- model grid over the left landscape -->
-<g stroke="#4f8a5b" stroke-width="1" opacity=".22" fill="none">
-  <path d="M240,250H520M240,300H520M240,350H520M240,400H520"/>
-  <path d="M240,250V400M296,250V400M352,250V400M408,250V400M464,250V400M520,250V400"/>
-</g>
-<text x="380" y="242" text-anchor="middle" font-size="12.5" fill="#3d6b46" font-style="italic">model grid cells (CESM3 · WRF-Chem · pollen-MPAS)</text>
 
 <!-- trees and grass -->
 <use href="#tree" x="70" y="546"/>

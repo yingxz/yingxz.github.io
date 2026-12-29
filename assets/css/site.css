@@ -238,3 +238,33 @@ ul.dated li > span { color: var(--accent-ink); font-weight: 600; font-size: .92e
 	.cv-item, ul.dated li { grid-template-columns: 1fr; gap: .1em; }
 	.skills { grid-template-columns: 1fr; }
 }
+
+/* ---------- Page title bands with background images ---------- */
+.pagetitle.has-bg {
+	position: relative; border-bottom: 0; padding: 4.2em 0 3.6em;
+	background-color: #1d3439; background-size: cover; background-repeat: no-repeat;
+}
+.pagetitle.has-bg::before {
+	content: ""; position: absolute; inset: 0;
+	background: linear-gradient(90deg, rgba(18,30,33,.92) 0%, rgba(18,30,33,.72) 45%, rgba(18,30,33,.25) 100%);
+}
+.pagetitle.has-bg .bar { position: relative; }
+.pagetitle.has-bg h1 { color: #fff; }
+.pagetitle.has-bg p { color: rgba(255,255,255,.88); }
+@media (max-width: 736px) {
+	.pagetitle.has-bg { padding: 3em 0 2.6em; }
+	.pagetitle.has-bg::before { background: rgba(18,30,33,.75); }
+}
+
+/* Featured initiative is now the first section on Home. */
+.page section.feature:first-child { margin-top: 0; }
+
+/* Photo banners (News, Outreach): whole photo on the right, fading into the band. */
+.pagetitle.has-photo { padding: 5.2em 0 4.6em; background-size: auto 100%; background-position: right center; }
+.pagetitle.has-photo::before {
+	background: linear-gradient(90deg, #1d3439 0%, #1d3439 42%, rgba(29,52,57,0) 64%);
+}
+@media (max-width: 900px) {
+	.pagetitle.has-photo { background-size: cover; background-position: 30% 30%; }
+	.pagetitle.has-photo::before { background: rgba(18,30,33,.72); }
+}

@@ -31,12 +31,26 @@ PAGES = [
     ("index.html", "Home", None, None),
     ("research.html", "Research", "Research",
      "Pollen and bioaerosols across scales: emissions, transport, clouds, climate and health."),
-    ("publications.html", "Publications", "Publications", None),
-    ("news.html", "In the News", "In the News", None),
-    ("outreach.html", "Outreach", "Outreach", None),
+    ("publications.html", "Publications", "Publications",
+     "Journal articles, book chapters and work in progress."),
+    ("news.html", "In the News", "In the News",
+     "My research on pollen and climate has been covered by 50+ news outlets."),
+    ("outreach.html", "Outreach", "Outreach",
+     "Science communication, policy engagement and community building."),
     ("cv.html", "CV", "Curriculum Vitae",
      "ASP Postdoctoral Fellow, NSF NCAR · Ph.D., University of Michigan."),
 ]
+
+# Background image for each page's title band (photos or generated artwork in images/banners/).
+BANNERS = {
+    "research.html": "images/banners/research.svg",
+    "publications.html": "images/banners/publications.svg",
+    "news.html": "images/web/news_banner.webp",
+    "outreach.html": "images/web/outreach_banner.webp",
+    "cv.html": "images/banners/cv.svg",
+}
+# Where to anchor photo crops (CSS background-position), so faces stay in view.
+BANNER_POS = {"news.html": "center 30%", "outreach.html": "center 28%"}
 
 
 def ver(path):
@@ -123,9 +137,18 @@ HERO = f"""<section class="hero">
 """
 
 
-def page_title(title, intro):
+def page_title(filename, title, intro):
     sub = f'\n    <p>{intro}</p>' if intro else ""
-    return f"""<section class="pagetitle">
+    bg = BANNERS.get(filename)
+    style = ""
+    if bg:
+        pos = BANNER_POS.get(filename, "right center")
+        style = f' style="background-image: url(\'{bg}?v={ver(bg)}\'); background-position: {pos};"'
+    cls = "pagetitle has-bg" if bg else "pagetitle"
+    if filename in BANNER_POS:
+        cls += " has-photo"
+        style = f' style="background-image: url(\'{bg}?v={ver(bg)}\');"'
+    return f"""<section class="{cls}"{style}>
   <div class="bar">
     <h1>{title}</h1>{sub}
   </div>
@@ -205,7 +228,7 @@ def build():
         body = (ROOT / "content" / filename.replace("index.html", "home.html")).read_text(encoding="utf-8")
         body = body.replace("<!-- PROJECTS -->", project_cards())
         body = body.replace("<!-- GLANCE -->", (ROOT / "content" / "glance.svg").read_text(encoding="utf-8"))
-        top = HERO if filename == "index.html" else page_title(title, intro)
+        top = HERO if filename == "index.html" else page_title(filename, title, intro)
         html = (head(filename, title) + topbar(filename) + '<main id="content">\n' + top
                 + '<div class="page">\n<div class="bar">\n' + body + "</div>\n</div>\n</main>\n" + FOOTER)
         (ROOT / filename).write_text(html, encoding="utf-8")

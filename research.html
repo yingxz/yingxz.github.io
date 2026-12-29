@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="stylesheet" href="assets/css/main.css?v=28c73d62" />
 <link rel="stylesheet" href="assets/css/academicons.min.css" />
-<link rel="stylesheet" href="assets/css/site.css?v=0aea2109" />
+<link rel="stylesheet" href="assets/css/site.css?v=660abe77" />
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -138,8 +138,11 @@
   var bar=document.querySelector('.chips'); if(!bar) return;
   function apply(f){
     bar.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed', c.dataset.f===f);});
-    document.querySelectorAll('.proj').forEach(function(p){
+    document.querySelectorAll('[data-tags]').forEach(function(p){
       p.hidden = !(f==='all' || p.dataset.tags.split(' ').indexOf(f)>-1);
+    });
+    document.querySelectorAll('.pubgroup').forEach(function(g){
+      g.hidden = !g.querySelector('li:not([hidden])');
     });
   }
   bar.addEventListener('click',function(e){var b=e.target.closest('.chip'); if(b){apply(b.dataset.f); history.replaceState(null,'',b.dataset.f==='all'?location.pathname:'#'+b.dataset.f);}});
@@ -147,6 +150,26 @@
 })();
 </script>
 
+
+<h2 class="funded-h">Funded projects &amp; fellowships</h2>
+<h3 class="grp">Fellowships</h3>
+<div class="grants">
+  <div class="grant"><b>NSF NCAR Advanced Study Program (ASP) Postdoctoral Fellowship</b>
+    <div class="who">NSF National Center for Atmospheric Research · Boulder, CO · 2024 – 2026</div>
+    <div class="role">Role: ASP Postdoctoral Fellow. Developing Earth system models (CESM3) on HPC systems for improved land–atmosphere process representations, including pollen emission and transport, and analyzing multi-decadal, multi-model climate and reanalysis datasets to evaluate climate mitigation strategies.</div></div>
+  <div class="grant"><b>Future Investigators in NASA Earth and Space Science and Technology (FINESST) Fellowship</b>
+    <div class="who">NASA · University of Michigan · 2022 – 2025</div>
+    <div class="role">Role: Future Investigator (PI of the fellowship project). Led the project using CALIPSO satellite lidar retrievals and machine learning to map airborne pollen and track surface emissions across the United States.</div></div>
+</div>
+<h3 class="grp">Co-Principal Investigator</h3>
+<div class="grants">
+  <div class="grant"><b>DOE EMSL Exploratory Proposal</b>
+    <div class="who">U.S. Department of Energy · Environmental Molecular Sciences Laboratory (EMSL) · 2026 – 2027</div>
+    <div class="role">Role: Co-PI. Laboratory analysis support for ocean and air samples from the Alaskan subarctic cruises, linking seasonal plankton activity to ice-nucleating particles and cloud formation.</div></div>
+  <div class="grant"><b>DOE EMSL FICUS-ARM Field Campaign Proposal</b>
+    <div class="who">U.S. Department of Energy · EMSL and the Atmospheric Radiation Measurement (ARM) user facility · 2025 – 2027</div>
+    <div class="role">Role: Co-PI. Equipment and laboratory analysis support for the field campaign.</div></div>
+</div>
 </section>
 </div>
 </div>

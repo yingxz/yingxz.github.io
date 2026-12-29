@@ -15,6 +15,7 @@ from datetime import date
 from pathlib import Path
 
 from projects import PROJECTS, THEMES
+from pubs import GROUPS, PUBS, ROLES
 
 ROOT = Path(__file__).parent
 SITE = "https://yingxz.github.io/"
@@ -213,8 +214,11 @@ FILTER_JS = """<script>
   var bar=document.querySelector('.chips'); if(!bar) return;
   function apply(f){
     bar.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed', c.dataset.f===f);});
-    document.querySelectorAll('.proj').forEach(function(p){
+    document.querySelectorAll('[data-tags]').forEach(function(p){
       p.hidden = !(f==='all' || p.dataset.tags.split(' ').indexOf(f)>-1);
+    });
+    document.querySelectorAll('.pubgroup').forEach(function(g){
+      g.hidden = !g.querySelector('li:not([hidden])');
     });
   }
   bar.addEventListener('click',function(e){var b=e.target.closest('.chip'); if(b){apply(b.dataset.f); history.replaceState(null,'',b.dataset.f==='all'?location.pathname:'#'+b.dataset.f);}});
@@ -224,10 +228,41 @@ FILTER_JS = """<script>
 """
 
 
+def publication_list():
+    """Filter buttons plus publications grouped by status/year (data in pubs.py)."""
+    lead = [p for p in PUBS if p["role"]]
+    counts = {k: sum(p["role"] == k for p in PUBS) for k in ROLES}
+    chips = [f'<button class="chip" data-f="all" aria-pressed="true">All<span class="n">{len(PUBS)}</span></button>',
+             f'<button class="chip" data-f="lead" aria-pressed="false">First, co-first &amp; co-corresponding<span class="n">{len(lead)}</span></button>']
+    chips += [f'<button class="chip" data-f="{k}" aria-pressed="false">{v}<span class="n">{counts[k]}</span></button>'
+              for k, v in ROLES.items() if counts[k]]
+    out = []
+    for g in GROUPS:
+        items = [p for p in PUBS if p["group"] == g]
+        if not items:
+            continue
+        lis = []
+        for p in items:
+            tags = "all" + (f" lead {p['role']}" if p["role"] else "")
+            badge = f'<span class="badge b-{p["role"]}">{ROLES[p["role"]]}</span>' if p["role"] else ""
+            title = (f'<a href="{p["link"]}" target="_blank" rel="noopener">{p["title"]}</a>' if p["link"] else p["title"])
+            note = f' · <span class="note">{p["note"]}</span>' if p.get("note") else ""
+            act = ext_link(p["link"], "Paper") if p["link"] else ""
+            lis.append(f"""<li class="{('is-lead r-' + p['role']) if p['role'] else ''}" data-tags="{tags}"><div>
+  <div class="title">{title}{badge}</div>
+  <div class="meta">{p['authors']}</div>
+  <div class="venue">{p['venue']}{note}</div>
+</div><div class="acts">{act}</div></li>""")
+        out.append(f'<div class="pubgroup"><h3 class="year">{g}</h3>\n<ul class="publist">\n' + "\n".join(lis) + "\n</ul></div>")
+    return (f'<div class="chips" role="group" aria-label="Filter publications by authorship">{"".join(chips)}</div>\n'
+            + "\n".join(out) + "\n" + FILTER_JS)
+
+
 def build():
     for filename, _, title, intro in PAGES:
         body = (ROOT / "content" / filename.replace("index.html", "home.html")).read_text(encoding="utf-8")
         body = body.replace("<!-- PROJECTS -->", project_cards())
+        body = body.replace("<!-- PUBLICATIONS -->", publication_list())
         body = body.replace("<!-- GLANCE -->", (ROOT / "content" / "glance.svg").read_text(encoding="utf-8"))
         top = HERO if filename == "index.html" else page_title(filename, title, intro)
         html = (head(filename, title) + topbar(filename) + '<main id="content">\n' + top

@@ -1,0 +1,158 @@
+<svg viewBox="0 0 1200 660" role="img" aria-labelledby="gTitle gDesc" xmlns="http://www.w3.org/2000/svg" font-family="'Source Sans Pro', Helvetica, Arial, sans-serif">
+<title id="gTitle">My research at a glance</title>
+<desc id="gDesc">A landscape cross-section. On the left, forests, grasses and soils emit pollen and fungal spores, which are simulated from regional to global scales with CESM3 and WRF-Chem and mapped with satellite observations and machine learning. In the middle, pollen grains rupture into sub-pollen particles and, with fungal spores and marine bioaerosols from plankton in the ocean, act as cloud condensation and ice nucleating particles, changing cloud ice and precipitation. On the right, climate warming and solar radiation modification alter pollen seasons and allergy risk for people in cities, feeding back on emissions.</desc>
+<defs>
+  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f3f5"/><stop offset="1" stop-color="#fbfdfd"/></linearGradient>
+  <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d9cc0"/><stop offset="1" stop-color="#2f6d93"/></linearGradient>
+  <linearGradient id="gLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86ad6c"/><stop offset="1" stop-color="#5f8a4c"/></linearGradient>
+  <radialGradient id="gSun"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#f08a2c"/></radialGradient>
+  <marker id="gArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c4622d"/></marker>
+  <marker id="gArrG" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4f8a5b"/></marker>
+  <marker id="gArrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3a78a8"/></marker>
+  <g id="pg"><circle r="5.5" fill="#e8b93c" stroke="#a97b12" stroke-width="1.2"/><circle r="1.4" cx="-1.6" cy="-1.4" fill="#a97b12"/><circle r="1.2" cx="2" cy="1.5" fill="#a97b12"/></g>
+  <g id="sp"><ellipse rx="6.5" ry="3.6" fill="#9a734d" stroke="#5e4329" stroke-width="1"/></g>
+  <g id="ice" stroke="#5b8fb9" stroke-width="2" stroke-linecap="round"><path d="M0,-8V8M-6.9,-4L6.9,4M-6.9,4L6.9,-4"/></g>
+  <g id="tree"><rect x="-5" y="-40" width="10" height="42" fill="#6b4a2f"/><circle cy="-62" r="30" fill="#3f7a45"/><circle cx="-20" cy="-48" r="20" fill="#4a8a4f"/><circle cx="20" cy="-50" r="21" fill="#4a8a4f"/><circle cx="2" cy="-80" r="18" fill="#56975a"/></g>
+</defs>
+
+<!-- sky and ground -->
+<rect width="1200" height="660" fill="url(#gSky)"/>
+<path d="M0,548 C120,540 260,536 380,542 S540,552 560,556 L560,660 L0,660 Z" fill="url(#gLand)"/>
+<rect x="560" y="556" width="300" height="104" fill="url(#gSea)"/>
+<path d="M560,556 q18,-6 36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 t36,0 v6 h-300 z" fill="#7fb6d4"/>
+<path d="M860,556 C900,550 980,546 1060,548 S1180,552 1200,550 L1200,660 L860,660 Z" fill="url(#gLand)"/>
+
+<!-- ===== Theme 1: emissions + modeling (left) ===== -->
+<!-- satellite with lidar beam -->
+<path d="M118,186 L40,548 L210,548 Z" fill="#4f8a5b" opacity=".07"/>
+<g transform="translate(118,176)">
+  <rect x="-13" y="-9" width="26" height="18" rx="2" fill="#56636a"/>
+  <rect x="-50" y="-6" width="32" height="12" fill="#3a78a8" stroke="#22506f" stroke-width="1"/>
+  <rect x="18" y="-6" width="32" height="12" fill="#3a78a8" stroke="#22506f" stroke-width="1"/>
+  <path d="M-18,0H-13M13,0H18" stroke="#56636a" stroke-width="2"/>
+</g>
+<text x="118" y="212" text-anchor="middle" font-size="13" fill="#3b4a40">satellite lidar</text>
+
+<!-- model grid over the left landscape -->
+<g stroke="#4f8a5b" stroke-width="1" opacity=".22" fill="none">
+  <path d="M240,250H520M240,300H520M240,350H520M240,400H520"/>
+  <path d="M240,250V400M296,250V400M352,250V400M408,250V400M464,250V400M520,250V400"/>
+</g>
+<text x="380" y="242" text-anchor="middle" font-size="12.5" fill="#3d6b46" font-style="italic">model grid cells (CESM3 · WRF-Chem)</text>
+
+<!-- trees and grass -->
+<use href="#tree" x="70" y="546"/>
+<use href="#tree" x="150" y="542"/>
+<use href="#tree" x="228" y="541"/>
+<g stroke="#4c7f3b" stroke-width="2.2" stroke-linecap="round">
+  <path d="M290,546 l-4,-22M296,546 l2,-26M302,546 l6,-20M318,547 l-3,-24M324,547 l3,-27M330,547 l7,-19M346,548 l-4,-21M352,548 l2,-25M358,548 l6,-18"/>
+</g>
+<!-- pollen stream rising toward the cloud -->
+<path d="M150,440 C230,360 360,300 560,262" fill="none" stroke="#e0b03a" stroke-width="2" stroke-dasharray="5 6" marker-end="url(#gArrG)"/>
+<use href="#pg" x="140" y="452"/><use href="#pg" x="178" y="412"/><use href="#pg" x="214" y="384"/>
+<use href="#pg" x="258" y="356"/><use href="#pg" x="305" y="333"/><use href="#pg" x="355" y="314"/>
+<use href="#pg" x="408" y="298"/><use href="#pg" x="455" y="286"/>
+<text x="190" y="372" font-size="14" font-weight="600" fill="#8a6410">pollen</text>
+<!-- rupture into sub-pollen particles -->
+<use href="#pg" x="500" y="276" transform="translate(500 276) scale(1.4) translate(-500 -276)"/>
+<path d="M496,270 l5,5 l-3,4 l5,4" stroke="#7a560c" stroke-width="1.3" fill="none"/>
+<g fill="#c99a25"><circle cx="522" cy="266" r="2.2"/><circle cx="530" cy="275" r="1.8"/><circle cx="526" cy="284" r="2"/><circle cx="538" cy="268" r="1.6"/><circle cx="541" cy="280" r="1.9"/></g>
+<text x="470" y="312" font-size="12.5" fill="#6b5a2e">rupture → sub-pollen</text>
+<text x="470" y="327" font-size="12.5" fill="#6b5a2e">particles (SPPs)</text>
+<!-- fungal spores from soil and litter -->
+<use href="#sp" x="392" y="512"/><use href="#sp" x="410" y="478" transform="rotate(-25 410 478)"/>
+<use href="#sp" x="432" y="446" transform="rotate(20 432 446)"/><use href="#sp" x="456" y="414" transform="rotate(-15 456 414)"/>
+<text x="396" y="470" text-anchor="end" font-size="13" font-weight="600" fill="#5e4329">fungal spores</text>
+<path d="M470,404 C520,370 560,345 590,326" fill="none" stroke="#9a734d" stroke-width="1.8" stroke-dasharray="4 5" marker-end="url(#gArrG)"/>
+
+<!-- ===== Theme 2: clouds and precipitation (middle) ===== -->
+<g fill="#fff" stroke="#b8c8d1" stroke-width="2">
+  <circle cx="618" cy="262" r="48"/><circle cx="668" cy="226" r="62"/><circle cx="732" cy="232" r="56"/>
+  <circle cx="782" cy="266" r="44"/><circle cx="650" cy="290" r="40"/><circle cx="712" cy="292" r="46"/><circle cx="760" cy="296" r="34"/>
+</g>
+<g fill="#fff"><rect x="600" y="240" width="200" height="82"/><circle cx="668" cy="226" r="60"/><circle cx="732" cy="232" r="54"/><circle cx="618" cy="262" r="46"/><circle cx="782" cy="266" r="42"/></g>
+<use href="#ice" x="650" y="234"/><use href="#ice" x="706" y="206"/><use href="#ice" x="748" y="250"/><use href="#ice" x="690" y="270"/>
+<g fill="#6aa0c8"><circle cx="622" cy="276" r="3.5"/><circle cx="726" cy="286" r="3.5"/><circle cx="770" cy="282" r="3"/><circle cx="640" cy="296" r="3"/></g>
+<text x="700" y="316" text-anchor="middle" font-size="12.5" fill="#3a5f7c">CCN · INPs · cloud ice</text>
+<!-- precipitation -->
+<g stroke="#5f97c2" stroke-width="2.2" stroke-linecap="round">
+  <path d="M630,348 l-8,24M652,362 l-8,24M676,346 l-8,24M700,364 l-8,24M724,348 l-8,24M748,362 l-8,24M770,346 l-8,24"/>
+  <path d="M640,404 l-8,24M664,420 l-8,24M688,402 l-8,24M712,420 l-8,24M736,404 l-8,24M760,418 l-8,24"/>
+</g>
+<text x="700" y="476" text-anchor="middle" font-size="13" font-weight="600" fill="#2f5f86">precipitation</text>
+<!-- plankton and marine bioaerosols -->
+<g fill="#9fd08a"><circle cx="600" cy="596" r="3"/><circle cx="628" cy="618" r="2.5"/><circle cx="662" cy="590" r="3"/><circle cx="700" cy="626" r="2.5"/><circle cx="744" cy="600" r="3"/><circle cx="782" cy="620" r="2.5"/><circle cx="820" cy="592" r="3"/></g>
+<g fill="none" stroke="#b7e3a4" stroke-width="1.6"><path d="M640,604 l8,-6 l8,6 l-8,6z"/><path d="M760,630 l8,-6 l8,6 l-8,6z"/><path d="M806,612 l8,-6 l8,6 l-8,6z"/></g>
+<text x="710" y="648" text-anchor="middle" font-size="13" fill="#e7f4fb">plankton</text>
+<path d="M828,548 C836,470 830,390 800,318" fill="none" stroke="#3a78a8" stroke-width="1.8" stroke-dasharray="4 5" marker-end="url(#gArrB)"/>
+<g fill="#7cbf6a"><circle cx="830" cy="520" r="2.4"/><circle cx="834" cy="482" r="2.4"/><circle cx="833" cy="444" r="2.4"/><circle cx="826" cy="404" r="2.4"/><circle cx="816" cy="366" r="2.4"/></g>
+<text x="846" y="452" font-size="13" font-weight="600" fill="#2f5f86">marine</text>
+<text x="846" y="468" font-size="13" font-weight="600" fill="#2f5f86">bioaerosols</text>
+
+<!-- ===== Theme 3: climate change impacts (right) ===== -->
+<!-- sun, SRM veil -->
+<circle cx="1128" cy="176" r="66" fill="#ffd76a" opacity=".22"/>
+<circle cx="1128" cy="176" r="28" fill="url(#gSun)"/>
+<g stroke="#ee8a35" stroke-width="3" stroke-linecap="round"><path d="M1128,136v-10M1128,216v10M1088,176h-10M1168,176h10M1100,148l-7,-7M1156,204l7,7M1156,148l7,-7M1100,204l-7,7"/></g>
+<path d="M900,252 C980,236 1080,232 1200,240" fill="none" stroke="#9aa9b3" stroke-width="10" stroke-linecap="round" opacity=".35"/>
+<g fill="#8d9ca6"><circle cx="930" cy="247" r="1.8"/><circle cx="968" cy="241" r="1.8"/><circle cx="1006" cy="238" r="1.8"/><circle cx="1044" cy="236" r="1.8"/><circle cx="1082" cy="235" r="1.8"/><circle cx="1120" cy="236" r="1.8"/><circle cx="1158" cy="238" r="1.8"/></g>
+<path d="M1104,198 L1062,236 L1028,200" fill="none" stroke="#f0a040" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#gArr)"/>
+<text x="1196" y="272" text-anchor="end" font-size="12.5" fill="#56636a" font-style="italic">solar radiation modification</text>
+<!-- thermometer -->
+<g transform="translate(948,330)">
+  <rect x="-8" y="-58" width="16" height="66" rx="8" fill="#fff" stroke="#8b979d" stroke-width="2"/>
+  <rect x="-3.5" y="-40" width="7" height="44" rx="3.5" fill="#d9503a"/>
+  <circle cy="16" r="13" fill="#d9503a" stroke="#8b979d" stroke-width="2"/>
+  <path d="M14,-42h7M14,-28h7M14,-14h7" stroke="#8b979d" stroke-width="1.6"/>
+</g>
+<text x="980" y="304" font-size="13.5" font-weight="600" fill="#a14a1c">warming, CO₂</text>
+<text x="980" y="321" font-size="12.5" fill="#6b5d55">drought, heat</text>
+<!-- city and person -->
+<g fill="#6e7c84">
+  <rect x="900" y="470" width="34" height="80"/><rect x="940" y="440" width="28" height="110"/><rect x="974" y="486" width="40" height="64"/>
+  <rect x="1020" y="456" width="26" height="94"/><rect x="1052" y="500" width="34" height="50"/>
+</g>
+<g fill="#cfe3ea" opacity=".85">
+  <rect x="907" y="480" width="6" height="7"/><rect x="920" y="480" width="6" height="7"/><rect x="907" y="497" width="6" height="7"/><rect x="920" y="497" width="6" height="7"/>
+  <rect x="946" y="452" width="6" height="7"/><rect x="957" y="452" width="6" height="7"/><rect x="946" y="470" width="6" height="7"/><rect x="957" y="470" width="6" height="7"/><rect x="946" y="488" width="6" height="7"/>
+  <rect x="982" y="496" width="7" height="7"/><rect x="998" y="496" width="7" height="7"/><rect x="1026" y="466" width="6" height="7"/><rect x="1026" y="484" width="6" height="7"/><rect x="1060" y="510" width="7" height="7"/>
+</g>
+<g transform="translate(1136,548)">
+  <circle cy="-72" r="12" fill="#e9c3a0"/>
+  <path d="M-15,-56 Q0,-62 15,-56 L18,-20 L10,-20 L8,0 L-8,0 L-10,-20 L-18,-20 Z" fill="#c4622d"/>
+</g>
+<use href="#pg" x="1110" y="468"/><use href="#pg" x="1160" y="460"/><use href="#pg" x="1124" y="440"/>
+<text x="1120" y="420" text-anchor="middle" font-size="13" font-weight="600" fill="#a14a1c">allergy &amp; health</text>
+<!-- feedback: warmer climate changes pollen seasons -->
+<path d="M915,404 C760,520 450,520 250,456" fill="none" stroke="#c4622d" stroke-width="2.6" marker-end="url(#gArr)"/>
+<text x="585" y="530" text-anchor="middle" font-size="13.5" font-weight="600" fill="#a14a1c" stroke="#fbfdfd" stroke-width="5" paint-order="stroke">earlier, longer, more intense pollen seasons</text>
+
+<!-- ===== theme labels ===== -->
+<g font-size="13">
+  <rect x="14" y="16" width="376" height="104" rx="12" fill="#fff" stroke="#4f8a5b" stroke-width="2"/>
+  <circle cx="44" cy="46" r="15" fill="#4f8a5b"/><text x="44" y="51.5" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
+  <text x="68" y="52" font-size="16.5" font-weight="700" fill="#2f6b3d">Regional-to-global bioaerosol modeling</text>
+  <text x="30" y="80" fill="#3b4a40">• Pollen emissions in CESM3 (CTSM → CAM) and WRF-Chem</text>
+  <text x="30" y="101" fill="#3b4a40">• Satellite + ground observations with machine learning</text>
+
+  <rect x="412" y="16" width="376" height="104" rx="12" fill="#fff" stroke="#3a78a8" stroke-width="2"/>
+  <circle cx="442" cy="46" r="15" fill="#3a78a8"/><text x="442" y="51.5" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">2</text>
+  <text x="466" y="52" font-size="16.5" font-weight="700" fill="#275d8c">Impacts on clouds and precipitation</text>
+  <text x="428" y="80" fill="#344955">• Pollen, sub-pollen particles, fungal spores as CCN/INPs</text>
+  <text x="428" y="101" fill="#344955">• Marine plankton and Arctic mixed-phase clouds</text>
+
+  <rect x="810" y="16" width="376" height="104" rx="12" fill="#fff" stroke="#c4622d" stroke-width="2"/>
+  <circle cx="840" cy="46" r="15" fill="#c4622d"/><text x="840" y="51.5" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">3</text>
+  <text x="864" y="52" font-size="16.5" font-weight="700" fill="#a14a1c">Climate change impacts</text>
+  <text x="826" y="80" fill="#4d3b33">• Longer, stronger pollen seasons and allergy risk</text>
+  <text x="826" y="101" fill="#4d3b33">• Solar geoengineering effects on ecosystems</text>
+</g>
+<!-- leader lines from labels to the scene -->
+<g fill="none" stroke-width="1.6" stroke-dasharray="3 4">
+  <path d="M300,120 V300" stroke="#4f8a5b"/>
+  <path d="M600,120 V200" stroke="#3a78a8"/>
+  <path d="M990,120 V280" stroke="#c4622d"/>
+</g>
+<text x="120" y="620" text-anchor="middle" font-size="13" font-weight="600" fill="#f2f7ee">forests &amp; grasses</text>
+<text x="1030" y="610" text-anchor="middle" font-size="13" font-weight="600" fill="#f2f7ee">cities &amp; people</text>
+</svg>

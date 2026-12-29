@@ -247,7 +247,10 @@ def publication_list():
             badge = f'<span class="badge b-{p["role"]}">{ROLES[p["role"]]}</span>' if p["role"] else ""
             title = (f'<a href="{p["link"]}" target="_blank" rel="noopener">{p["title"]}</a>' if p["link"] else p["title"])
             note = f' · <span class="note">{p["note"]}</span>' if p.get("note") else ""
-            act = ext_link(p["link"], "Paper") if p["link"] else ""
+            status = {"Accepted": "Accepted", "Under review & preprints": "Under review",
+                      "In preparation": "In preparation"}.get(p["group"], "")
+            act = (ext_link(p["link"], p.get("linklabel", "Paper")) if p["link"]
+                   else f'<span class="status-pill">{status}</span>' if status else "")
             lis.append(f"""<li class="{('is-lead r-' + p['role']) if p['role'] else ''}" data-tags="{tags}"><div>
   <div class="title">{title}{badge}</div>
   <div class="meta">{p['authors']}</div>

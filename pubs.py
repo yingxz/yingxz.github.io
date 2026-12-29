@@ -3,7 +3,8 @@
 One dict per paper, listed newest first within each group. Fields:
   group:   "Accepted", "Under review & preprints", "In preparation", or a year like "2026"
   role:    "first", "cofirst", "cocorr" or "" (co-author) -> colored tag and filters
-  title, authors (HTML; put your name in <b>), venue (HTML), link (or None), note (optional)
+  title, authors (HTML; put your name in <b>), venue (HTML), link (or None), note (optional),
+  linklabel (optional button text, default "Paper"). Papers without a link show their status instead.
 Edit here, then run python3 build.py.
 """
 
@@ -43,7 +44,8 @@ PUBS = [
                "Models (PECM) with the Rapid-Refresh coupled to Chemistry (RAP-Chem) model",
          authors="Schnell, J., Steiner, A., Ahmadov, R., <b>Zhang, Y.</b>, Subba, T., Campbell, A., Allan, N. T., "
                  "Kayastha, S., Fowler, D., &amp; Robinson, G.",
-         venue="<i>Atmospheric Chemistry and Physics</i>, preprint, EGUsphere-2026-6663 · 2026", link=None),
+         venue="<i>Atmospheric Chemistry and Physics</i>, preprint, EGUsphere-2026-6663 · 2026",
+         link="https://doi.org/10.5194/egusphere-2026-6663", linklabel="Preprint"),
     dict(group="Under review & preprints", role="",
          title="Atmospheric Microplastics",
          authors="Brasseur, G., <b>Zhang, Y.</b>, &amp; Yang, S.",
@@ -67,11 +69,11 @@ PUBS = [
     dict(group="2026", role="first",
          title="Advancing airborne pollen mapping with integrated ground and satellite observations",
          authors="<b>Zhang, Y.</b>, Liu, Y., Zhu, K., Yu, H., Tan, Q., and Steiner, A.",
-         venue="<i>Remote Sensing of Environment</i>, 335, 115291 · 2026", link=None),
+         venue="<i>Remote Sensing of Environment</i>, 335, 115291 · 2026", link="https://doi.org/10.1016/j.rse.2026.115291"),
     dict(group="2026", role="",
          title="Dust and Primary Biological Aerosol Particles (PBAP) Effects on Sea Breeze Systems over Houston",
          authors="Du, Q., <b>Zhang, Y.</b>, Pettersen, C., Posselt, D., Smalley, M., Storer, R., and Steiner, A.",
-         venue="<i>JGR: Atmospheres</i>, 131, e2026JD047979 · 2026", link=None),
+         venue="<i>JGR: Atmospheres</i>, 131, e2026JD047979 · 2026", link="https://doi.org/10.1029/2026JD047979"),
 
     dict(group="2025", role="",
          title="Lidar-based observations of pollen above a mixed hardwood forest in the United States",

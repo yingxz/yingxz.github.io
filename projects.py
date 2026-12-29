@@ -134,7 +134,7 @@ PROJECTS = [
         pubs=[
             ("<b>Zhang, Y.</b>, Liu, Y., Zhu, K., Yu, H., Tan, Q., and Steiner, A. (2026) Advancing airborne pollen "
              "mapping with integrated ground and satellite observations. <em>Remote Sensing of Environment</em>, 335, "
-             "115291.", None),
+             "115291.", "https://doi.org/10.1016/j.rse.2026.115291"),
         ],
     ),
     dict(

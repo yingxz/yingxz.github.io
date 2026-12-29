@@ -315,3 +315,6 @@ h3.grp { font-size: .82em; font-weight: 700; text-transform: uppercase; letter-s
 .grant b { font-weight: 600; color: var(--ink); }
 .grant .who { font-size: .82em; color: var(--muted); margin-top: .3em; }
 .grant .role { font-size: .88em; color: #444c4f; margin-top: .5em; line-height: 1.55; }
+ul.publist .acts a.mini { display: inline-block; padding: .25em .8em; border: 1px solid var(--line); border-radius: 2em; font-size: .78em; background: #fff; }
+ul.publist .acts a.mini:hover { border-color: var(--accent-ink); text-decoration: none; }
+.status-pill { display: inline-block; padding: .25em .8em; border-radius: 2em; font-size: .74em; font-weight: 600; color: var(--muted); background: #eef2f2; white-space: nowrap; }

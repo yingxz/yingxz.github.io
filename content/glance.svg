@@ -1,6 +1,6 @@
 <svg viewBox="0 0 1200 660" role="img" aria-labelledby="gTitle gDesc" xmlns="http://www.w3.org/2000/svg" font-family="'Source Sans Pro', Helvetica, Arial, sans-serif">
 <title id="gTitle">My research at a glance</title>
-<desc id="gDesc">A landscape cross-section. On the left, forests, grasses and soils emit pollen and fungal spores, which are simulated from regional to global scales with CESM3 and WRF-Chem and mapped with satellite observations and machine learning. In the middle, pollen grains rupture into sub-pollen particles and, with fungal spores and marine bioaerosols from plankton in the ocean, act as cloud condensation and ice nucleating particles, changing cloud ice and precipitation. On the right, climate warming and solar radiation modification alter pollen seasons and allergy risk for people in cities, feeding back on emissions.</desc>
+<desc id="gDesc">A landscape cross-section. On the left, forests, grasses and soils emit pollen and fungal spores, which are simulated from regional to global scales with CESM3, WRF-Chem and pollen-MPAS and mapped with satellite observations and machine learning. In the middle, pollen grains rupture into sub-pollen particles and, with fungal spores and marine bioaerosols from plankton in the ocean, act as cloud condensation and ice nucleating particles, changing cloud ice and precipitation. On the right, climate warming and solar radiation modification alter pollen seasons and allergy risk for people in cities, feeding back on emissions.</desc>
 <defs>
   <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f3f5"/><stop offset="1" stop-color="#fbfdfd"/></linearGradient>
   <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d9cc0"/><stop offset="1" stop-color="#2f6d93"/></linearGradient>
@@ -38,7 +38,7 @@
   <path d="M240,250H520M240,300H520M240,350H520M240,400H520"/>
   <path d="M240,250V400M296,250V400M352,250V400M408,250V400M464,250V400M520,250V400"/>
 </g>
-<text x="380" y="242" text-anchor="middle" font-size="12.5" fill="#3d6b46" font-style="italic">model grid cells (CESM3 · WRF-Chem)</text>
+<text x="380" y="242" text-anchor="middle" font-size="12.5" fill="#3d6b46" font-style="italic">model grid cells (CESM3 · WRF-Chem · pollen-MPAS)</text>
 
 <!-- trees and grass -->
 <use href="#tree" x="70" y="546"/>
@@ -132,7 +132,7 @@
   <rect x="14" y="16" width="376" height="104" rx="12" fill="#fff" stroke="#4f8a5b" stroke-width="2"/>
   <circle cx="44" cy="46" r="15" fill="#4f8a5b"/><text x="44" y="51.5" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">1</text>
   <text x="68" y="52" font-size="16.5" font-weight="700" fill="#2f6b3d">Regional-to-global bioaerosol modeling</text>
-  <text x="30" y="80" fill="#3b4a40">• Pollen emissions in CESM3 (CTSM → CAM) and WRF-Chem</text>
+  <text x="30" y="80" fill="#3b4a40">• Pollen models: CESM3 (CTSM → CAM), WRF-Chem, pollen-MPAS</text>
   <text x="30" y="101" fill="#3b4a40">• Satellite + ground observations with machine learning</text>
 
   <rect x="412" y="16" width="376" height="104" rx="12" fill="#fff" stroke="#3a78a8" stroke-width="2"/>

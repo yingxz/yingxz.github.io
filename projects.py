@@ -25,7 +25,8 @@ PROJECTS = [
         themes=["modeling", "climate"],
         text="Pollen is included in CESM3 simulation. Pollen emission is implemented into the land model component, "
              "namely the Community Terrestrial System Model (CTSM). Pollen emissions are then transferred to the "
-             "Community Atmosphere Model (CAM) for tracer advection and deposition.",
+             "Community Atmosphere Model (CAM) for tracer advection and deposition. Regional-to-global pollen "
+             "simulations also use WRF-Chem and pollen-MPAS.",
         status="Nature Communications, 2022 (highlighted by Nature; covered by 50+ news outlets) · Science Advances (accepted)",
         pubs=[
             ("<b>Zhang, Y.</b> &amp; Steiner, A. (2022) Projected climate-driven changes in pollen emission season "

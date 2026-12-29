@@ -35,11 +35,6 @@ PUBS = [
          venue="<i>Nature Reviews Earth &amp; Environment</i>", link=None, note="Invited by the Chief Editor"),
 
     dict(group="Under review & preprints", role="",
-         title="Nanoplastics are a small but emerging perturbation to global warm clouds",
-         authors="Jiang, F., Coe, H., Chan, A. W. H., Connolly, P., Liu, D., Li, W., Zhang, Yanxu, Liu, X., "
-                 "Lee, A. K. Y., <b>Zhang, Y.</b>, Ching, J., and Zheng, Z.",
-         venue="<i>Nature Climate Change</i>, under review", link=None),
-    dict(group="Under review & preprints", role="",
          title="NOAA Global Systems Laboratory experimental pollen forecasting using the Pollen Emissions for Climate "
                "Models (PECM) with the Rapid-Refresh coupled to Chemistry (RAP-Chem) model",
          authors="Schnell, J., Steiner, A., Ahmadov, R., <b>Zhang, Y.</b>, Subba, T., Campbell, A., Allan, N. T., "

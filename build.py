@@ -132,12 +132,6 @@ HERO = f"""<section class="hero">
       <li><a href="{SCHOLAR}" target="_blank" rel="noopener">Google Scholar</a></li>
       <li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
     </ul>
-    <a class="hero-feature" href="#initiative">
-      <span class="kick">Featured initiative</span>
-      <strong>Bridging Energy and Climate</strong>
-      <span class="desc">Openminds NextGen Leader · co-organizer of the 2026 and 2027 Telluride Summit · featured in the documentary <em>Unlikely Allies</em></span>
-      <span class="go">Watch and learn more ↓</span>
-    </a>
   </div>
 </section>
 """
